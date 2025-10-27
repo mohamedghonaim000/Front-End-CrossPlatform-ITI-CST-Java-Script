@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+      
+    .todoList {
+      background-color: #fff;
+      border: 2px solid #ccc;
+      padding: 20px;
+      width: 350px;
+      margin: auto;
+      border-radius: 10px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    input {
+      width: 50%;
+      margin: auto;
+      padding: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    #AddTask {
+      padding: 6px 10px;
+      border: none;
+      background-color: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #AddTask:hover {
+      background-color: #0056b3;
+    }
+
+    .child {
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      margin-top: 10px;
+      padding: 10px;
+    }
+
+    .child span {
+      display: inline-block;
+      min-width: 150px;
+    }
+
+    .btns {
+      display: inline-block;
+      margin-left: 10px;
+    }
+
+    .btns button {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      margin-left: 5px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btns .Done {
+      background-color: #28a745;
+    }
+
+    .btns button:hover {
+      opacity: 0.8;
+    }
+    </style>
+</head>
+<body>
+    <div class="todoList">
+        <label for="Task">Add your Task</label>
+        <input type="text" id="Task" placeholder="Add your task .....">
+        <button type="submit" id="AddTask">Add</button>
+    </div>
+
+    <script>
+        var todoList=document.querySelector(".todoList");
+        var input = document.getElementById("Task");
+        var btn = document.getElementById("AddTask");
+        btn.addEventListener('click', function(){
+            if (input.value !="") {
+                 var div = document.createElement("div");
+                div.classList.add("child");
+                div.innerHTML = `<div class="child"> <span>${input.value}<span> <div class="btns"><button type="submit" class="Delete">Delete</button><button type="submit" class="Done">Done</button></div></div>`
+                todoList.appendChild(div);
+                var btnDel = div.querySelector(".Delete");
+                var btnDone = div.querySelector(".Done");
+                btnDel.addEventListener('click' , function(){
+                    div.remove();
+                })
+                btnDone.addEventListener('click' , function(){
+                    var txt = div.querySelector("span");
+                    txt.style.textDecoration="line-through";
+                })
+                input.value="";
+            }
+           
+        })
+        
+        
+    </script>
+
+</body>
+</html>
